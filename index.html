@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+      /* Custom Animations for Terminal Feel */
+      @keyframes flicker {
+        0% { opacity: 0.97; }
+        5% { opacity: 0.95; }
+        10% { opacity: 0.9; }
+        15% { opacity: 0.95; }
+        20% { opacity: 0.99; }
+        50% { opacity: 0.95; }
+        55% { opacity: 0.9; }
+        60% { opacity: 0.99; }
+        100% { opacity: 0.97; }
+      }
+
+      @keyframes scanline {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      @keyframes heartbeat {
+        0% { transform: scale(1); }
+        14% { transform: scale(1.1); }
+        28% { transform: scale(1); }
+        42% { transform: scale(1.1); }
+        70% { transform: scale(1); }
+      }
+
+      .animate-flicker {
+        animation: flicker 0.15s infinite;
+      }
+      
+      .animate-blink {
+        animation: blink 1s step-end infinite;
+      }
+
+      .animate-heartbeat {
+        animation: heartbeat 1.5s infinite ease-in-out;
+      }
+
+      .font-terminal {
+        font-family: 'Courier Prime', 'Prompt', monospace;
+      }
+
+      /* Neon Text Shadows */
+      .text-neon-green {
+        text-shadow: 0 0 5px #22c55e, 0 0 10px #22c55e;
+      }
+      
+      .text-neon-pink {
+        text-shadow: 0 0 5px #ec4899, 0 0 10px #ec4899;
+      }
+      
+      .text-neon-red {
+        text-shadow: 0 0 5px #ef4444, 0 0 10px #ef4444;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-black overflow-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
